@@ -1,0 +1,18 @@
+# Build output (CCS / C2000)
+Debug/
+Release/
+*.obj
+*.out
+*.map
+*.d
+*.lst
+*.absobj
+*.rovly
+*.ovly
+
+# Eclipse / CCS workspace settings
+.settings/
+
+# OS files
+Thumbs.db
+.DS_Store
