@@ -1,45 +1,46 @@
-#include <bsp_f2838x_cpu1.h>
-#include <c2000_freertos.h>
-
-/**
+#include <application_cpu1.h>
+/*
  * main.c
  */
+
+S_DEFINE_THIS_MODULE("main");
+
+enum{
+    PASSED_THROUGH_SCHEDULER =1U,
+};
+
+/**
+ *  @brief main function
+ *
+ *  Function called for the microcontroller automatically.
+ *
+ */
+
 void main(void)
 {
 
+    //
+    // REQUIRE
+    //
+
+    // Not applicable: main function, no parameters
+
     bsp_init();
 
+    application_init();
+
+    // Can be moved inside application_start
     bsp_enable_interrupts();
 
-    bsp_force_task_8();
+    application_start();
 
-    FreeRTOS_init();
+    //
+    // ENSURE
+    //
 
-}
+    // Not applicable: main function, no return.
 
-void Blinky_Task_Routine( void * pvParameters ){
-    for(;;)
-    {
-        //
-        // Turn on LED
-        //
-        bsp_gpio_write(GPIO_LED1, 0);
-
-        //
-        // Delay for a bit.
-        //
-        vTaskDelay( 500 / portTICK_PERIOD_MS );
-
-        //
-        // Turn off LED
-        //
-        bsp_gpio_write(GPIO_LED1, 1);
-
-        //
-        // Delay for a bit.
-        //
-        vTaskDelay( 500 / portTICK_PERIOD_MS );
-    }
+    S_ASSERT(PASSED_THROUGH_SCHEDULER,0);
 }
 
 #pragma WEAK( bsp_global_assert )

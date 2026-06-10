@@ -1,0 +1,3 @@
+[submodule "submodules/qpc"]
+	path = submodules/qpc
+	url = git@github-ramon:mon-martins/qpc.git

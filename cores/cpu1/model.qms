@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="6.2.3">
+ <group name="locked"/>
+ <group name="settings">
+  <item name="tabs">1</item>
+  <item name="windows">0</item>
+  <item name="grid">3</item>
+  <item name="backups">0</item>
+ </group>
+ <group name="windows">
+  <item id=".::generated_files::qm_files::qp_config.h">-294,0,596,300</item>
+  <item id=".::generated_files::qm_files::main_qm.h">-80,300,596,300</item>
+  <item id=".::generated_files::qm_files::main_qm.c">0,0,596,300</item>
+  <item id=".::generated_files::qm_files::active_objects::blinky::blinky.h">0,372,596,300</item>
+  <item id=".::generated_files::qm_files::active_objects::blinky::blinky.c">-80,0,596,300</item>
+  <item id="active_objects::blinky::Blinky::SM">0,0,516,672,*</item>
+ </group>
+ <group name="search">
+  <item name="options">2032128</item>
+  <item name="replace">0</item>
+ </group>
+ <group name="vars"/>
+ <group name="tools">
+  <group name="tool">
+   <item name="icon">0</item>
+   <item name="title"></item>
+   <item name="command"></item>
+   <item name="args"></item>
+   <item name="dir"></item>
+   <item name="options">0</item>
+  </group>
+  <group name="tool">
+   <item name="icon">0</item>
+   <item name="title"></item>
+   <item name="command"></item>
+   <item name="args"></item>
+   <item name="dir"></item>
+   <item name="options">0</item>
+  </group>
+  <group name="tool">
+   <item name="icon">0</item>
+   <item name="title"></item>
+   <item name="command"></item>
+   <item name="args"></item>
+   <item name="dir"></item>
+   <item name="options">0</item>
+  </group>
+  <group name="tool">
+   <item name="icon">0</item>
+   <item name="title"></item>
+   <item name="command"></item>
+   <item name="args"></item>
+   <item name="dir"></item>
+   <item name="options">0</item>
+  </group>
+  <group name="tool">
+   <item name="icon">0</item>
+   <item name="title"></item>
+   <item name="command"></item>
+   <item name="args"></item>
+   <item name="dir"></item>
+   <item name="options">0</item>
+  </group>
+ </group>
+</session>
