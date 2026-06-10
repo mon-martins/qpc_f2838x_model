@@ -9,6 +9,8 @@
 /**
  * Import the modules used in this configuration.
  */
+const cla            = scripting.addModule("/driverlib/cla.js", {}, false);
+const cla1           = cla.addInstance();
 const device_support = scripting.addModule("/driverlib/device_support.js");
 const gpio           = scripting.addModule("/driverlib/gpio.js", {}, false);
 const gpio1          = gpio.addInstance();
@@ -21,6 +23,8 @@ const CMD1           = CMD.addInstance();
 /**
  * Write custom configuration values to the imported modules.
  */
+cla1.$name = "myCLA0";
+
 const divider10       = system.clockTree["EPWMCLKDIV"];
 divider10.divideValue = 1;
 
@@ -40,8 +44,16 @@ gpio1.$name           = "GPIO_LED1";
 gpio1.direction       = "GPIO_DIR_MODE_OUT";
 gpio1.gpioPin.$assign = "GPIO51";
 
+memcfg.config_MEMCFG_SECT_LS6        = "CLA_prog";
+memcfg.config_MEMCFG_SECT_LS7        = "CLA_prog";
+memcfg.config_MEMCFG_SECT_LS5        = "CLA_data";
+memcfg.init_MEMCFG_SECT_MSGCPUTOCLA1 = true;
+memcfg.init_MEMCFG_SECT_MSGCLA1TOCPU = true;
+
 FREERTOS1.$name                      = "myFREERTOS0";
 FREERTOS1.SUPPORT_DYNAMIC_ALLOCATION = false;
+FREERTOS1.USE_MALLOC_FAILED_HOOK     = true;
+FREERTOS1.CHECK_FOR_STACK_OVERFLOW   = 2;
 FREERTOS1.tasks.create(1);
 FREERTOS1.tasks[0].$name             = "Blinky_Task";
 FREERTOS1.tasks[0].taskPointer       = "Blinky_Task_Routine";
@@ -64,25 +76,44 @@ CMD1.sectionAlignEnable_cinit              = true;
 CMD1.sectionMemory_switch                  = ["FLASH1"];
 CMD1.sectionAlignEnable_switch             = true;
 CMD1.sectionMemory_stack                   = ["RAMM1"];
-CMD1.sectionMemory_bss                     = ["RAMLS5"];
 CMD1.sectionMemory_init_array              = ["FLASH1"];
 CMD1.sectionAlignEnable_init_array         = true;
 CMD1.sectionMemory_const                   = ["FLASH5"];
 CMD1.sectionAlignEnable_const              = true;
-CMD1.sectionMemory_data                    = ["RAMLS5"];
-CMD1.sectionMemory_sysmem                  = ["RAMLS5"];
-CMD1.sectionMemory_ovly                    = ["FLASH1"];
 CMD1.sectionAlignEnable_ovly               = true;
 CMD1.sectionMemory_codestart               = "0x080000";
 CMD1.$name                                 = "CMD_Config";
+CMD1.sectionMemory_cla1Prog                = ["FLASH10"];
+CMD1.sectionRunFromDifferentAddr_cla1Prog  = true;
+CMD1.sectionAlignEnable_cla1Prog           = true;
+CMD1.sectionBinit_cla1Prog                 = false;
+CMD1.sectionRun_cla1Prog                   = ["RAMLS6_7"];
+CMD1.sectionMemory_claConst                = ["FLASH11"];
+CMD1.sectionRunFromDifferentAddr_claConst  = true;
+CMD1.sectionAlignEnable_claConst           = true;
+CMD1.sectionRun_claConst                   = ["RAMLS5"];
+CMD1.sectionMemory_bss                     = ["RAMLS4"];
+CMD1.sectionMemory_data                    = ["RAMLS4"];
+CMD1.sectionMemory_sysmem                  = ["RAMLS4"];
+CMD1.sectionMemory_claScratchpad           = ["RAMLS5"];
+CMD1.sectionMemory_bssCla                  = ["RAMLS5"];
+CMD1.sectionMemory_cla1ToCpuMsgRAM         = ["CLATOCPU_MSGRAM"];
+CMD1.sectionMemory_cpuToCla1MsgRAM         = ["CPUTOCLA_MSGRAM"];
+CMD1.sectionMemory_ovly                    = ["FLASH2"];
+CMD1.RAMLSmemoryCombination.create(1);
+CMD1.RAMLSmemoryCombination[0].combination = ["RAMLS6","RAMLS7"];
+CMD1.RAMLSmemoryCombination[0].$name       = "RAMLS6_7";
 CMD1.RAMGSmemoryCombination.create(1);
 CMD1.RAMGSmemoryCombination[0].combination = ["RAMGS0","RAMGS1","RAMGS2","RAMGS3","RAMGS4"];
 CMD1.RAMGSmemoryCombination[0].$name       = "RAMGS0_4";
-CMD1.userSection.create(1);
+CMD1.userSection.create(2);
 CMD1.userSection[0].sectionName            = ".freertosStaticStack";
 CMD1.userSection[0].$name                  = "freertos_static_stack";
 CMD1.userSection[0].sectionMemory          = ["RAMGS0_4"];
 CMD1.userSection[0].sectionAlignEnable     = true;
 CMD1.userSection[0].sectionFillEnable      = true;
 CMD1.userSection[0].sectionFill            = 171;
+CMD1.userSection[1].$name                  = "cla_memory_cpu_init_mem";
+CMD1.userSection[1].sectionName            = "cla_memory_cpu_init";
+CMD1.userSection[1].sectionMemory          = ["RAMLS5"];
 scripting.suppress("The memcfg module is needed on CPU1 to assign GSRAM\\.", CMD1.userSection[0], "sectionMemory");
