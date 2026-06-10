@@ -2,6 +2,7 @@
 #include "device.h"
 #include "board.h"
 #include "c2000ware_libraries.h"
+#include "c2000_freertos.h"
 
 /**
  * main.c
@@ -18,6 +19,11 @@ void main(void)
     EINT;
     ERTM;
 
+    FreeRTOS_init();
+
+}
+
+void Blinky_Task_Routine( void * pvParameters ){
     for(;;)
     {
         //
@@ -28,7 +34,7 @@ void main(void)
         //
         // Delay for a bit.
         //
-        DEVICE_DELAY_US(500000);
+        vTaskDelay( 500 / portTICK_PERIOD_MS );
 
         //
         // Turn off LED
@@ -38,6 +44,6 @@ void main(void)
         //
         // Delay for a bit.
         //
-        DEVICE_DELAY_US(500000);
+        vTaskDelay( 500 / portTICK_PERIOD_MS );
     }
 }
