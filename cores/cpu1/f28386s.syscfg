@@ -34,6 +34,7 @@ const pinFunction2     = system.clockTree["X1"];
 pinFunction2.XTAL_Freq = 24;
 
 gpio1.$name           = "GPIO_LED1";
+gpio1.direction       = "GPIO_DIR_MODE_OUT";
 gpio1.gpioPin.$assign = "GPIO51";
 
 CMD.activateCMD = true;
